@@ -13,7 +13,7 @@ export async function getLeaderboard(req, res) {
     }
 
     const now = Date.now();
-    const DUMMY_DRIVE_LINK = "https://drive.google.com/your-dummy-link";
+    const DUMMY_DRIVE_LINK = "https://drive.google.com/drive/folders/1noTFb9SGdCd8IET8R_r9U6_o0PWOmjQW?usp=drive_link";
 
     const leaderboard = data
       .map((team) => {
@@ -54,8 +54,8 @@ export async function getLeaderboard(req, res) {
         const bTime = b.cp_time_taken != null ? b.cp_time_taken : Infinity;
         return aTime - bTime;
       })
-      .map((team, index) => {
-        if (index < 3) {
+      .map((team) => {
+        if (team.completion_time) {
           return { ...team, drive_link: DUMMY_DRIVE_LINK };
         }
         return team;
